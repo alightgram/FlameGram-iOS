@@ -682,6 +682,7 @@ func initializedNetwork(accountId: AccountRecordId, arguments: NetworkInitializa
             }
             #endif
             
+            _ = wrappedAdditionalSource
             if !supplementary {
                 // FlameGram uses its own fixed bootstrap server.
                 let externalRequestVerificationStream = arguments.externalRequestVerificationStream
