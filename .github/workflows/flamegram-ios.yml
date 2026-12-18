@@ -26,9 +26,8 @@ jobs:
           PY
       - name: Build unsigned simulator app
         run: |
-          python3 build-system/Make/ImportCertificates.py --path build-system/fake-codesigning/certs
           python3 build-system/Make/Make.py --overrideXcodeVersion --cacheDir "$RUNNER_TEMP/bazel-cache" build \
-            --configurationPath build-system/flamegram-ci.json --codesigningInformationPath build-system/fake-codesigning \
+            --configurationPath build-system/flamegram-ci.json --xcodeManagedCodesigning \
             --buildNumber 1 --configuration debug_sim_arm64 --continueOnError
       - name: Package simulator app
         run: |
