@@ -31,9 +31,9 @@ jobs:
             --buildNumber 1 --configuration debug_sim_arm64 --continueOnError
       - name: Package simulator app
         run: |
-          app=$(find -L bazel-out -type d -name 'Telegram.app' -print -quit)
-          test -n "$app" || { echo 'Simulator app not found'; exit 1; }
-          ditto -c -k --sequesterRsrc --keepParent "$app" "$RUNNER_TEMP/FlameGram-iOS-Simulator.zip"
+          test -f bazel-bin/Telegram/Telegram.ipa || { echo 'Simulator archive not found'; exit 1; }
+          unzip -t bazel-bin/Telegram/Telegram.ipa >/dev/null
+          cp bazel-bin/Telegram/Telegram.ipa "$RUNNER_TEMP/FlameGram-iOS-Simulator.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: FlameGram-iOS-Simulator
