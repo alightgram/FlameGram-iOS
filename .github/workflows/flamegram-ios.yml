@@ -1,12 +1,20 @@
-name: FlameGram iOS Simulator
+name: FlameGram iOS
 
 on:
   workflow_dispatch:
+    inputs:
+      target:
+        type: choice
+        options: [device, simulator]
+        default: device
+        required: true
 
 jobs:
-  simulator:
+  ios:
     runs-on: xcode-27
     timeout-minutes: 360
+    env:
+      TARGET: ${{ inputs.target }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -20,22 +28,42 @@ jobs:
           import json, os
           path = 'build-system/appstore-configuration.json'
           with open(path) as f: config = json.load(f)
-          # The upstream fake profiles use this simulator-only bundle/team ID.
+          config['bundle_id'] = 'org.flamegram.messenger'
           config.update(api_id=os.getenv('APP_ID') or '1', api_hash=os.getenv('APP_HASH') or 'flamegram-test', app_specific_url_scheme='flamegram', is_appstore_build='false')
           with open('build-system/flamegram-ci.json', 'w') as f: json.dump(config, f)
           PY
-      - name: Build unsigned simulator app
+      - name: Build ARM64 app
         run: |
+          configuration=debug_sim_arm64
+          if [[ "$TARGET" == device ]]; then
+            export FLAMEGRAM_UNSIGNED_DEVICE=1
+            configuration=debug_arm64
+          fi
           python3 build-system/Make/Make.py --overrideXcodeVersion --cacheDir "$RUNNER_TEMP/bazel-cache" build \
             --configurationPath build-system/flamegram-ci.json --xcodeManagedCodesigning \
-            --buildNumber 1 --configuration debug_sim_arm64 --continueOnError
-      - name: Package simulator app
+            --buildNumber "$GITHUB_RUN_NUMBER" --configuration "$configuration"
+      - name: Check platform, app identity and executable
         run: |
-          test -f bazel-bin/Telegram/Telegram.ipa || { echo 'Simulator archive not found'; exit 1; }
-          unzip -t bazel-bin/Telegram/Telegram.ipa >/dev/null
-          cp bazel-bin/Telegram/Telegram.ipa "$RUNNER_TEMP/FlameGram-iOS-Simulator.zip"
+          python3 - <<'PY'
+          import os, pathlib, plistlib, re, shutil, zipfile
+          device = os.environ['TARGET'] == 'device'
+          archive = pathlib.Path('bazel-bin/Telegram/Telegram.ipa')
+          with zipfile.ZipFile(archive) as z:
+              assert z.testzip() is None, 'Corrupt IPA'
+              info, = [p for p in z.namelist() if re.fullmatch(r'(?:Payload/)?[^/]+\.app/Info.plist', p)]
+              root = info.removesuffix('Info.plist')
+              data = plistlib.loads(z.read(info))
+              assert data['CFBundleIdentifier'] == 'org.flamegram.messenger'
+              assert data['CFBundleDisplayName'] == 'FlameGram'
+              assert data['DTPlatformName'] == ('iphoneos' if device else 'iphonesimulator')
+              assert z.getinfo(root + data['CFBundleExecutable']).file_size > 0
+              if device:
+                  assert root.startswith('Payload/') and root + 'embedded.mobileprovision' not in z.namelist()
+          filename = 'FlameGram-unsigned.ipa' if device else 'FlameGram-Simulator.zip'
+          shutil.copyfile(archive, pathlib.Path(os.environ['RUNNER_TEMP']) / filename)
+          PY
       - uses: actions/upload-artifact@v4
         with:
-          name: FlameGram-iOS-Simulator
-          path: ${{ runner.temp }}/FlameGram-iOS-Simulator.zip
+          name: FlameGram-iOS-${{ inputs.target }}
+          path: ${{ runner.temp }}/FlameGram-*
           if-no-files-found: error

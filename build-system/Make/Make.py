@@ -653,6 +653,9 @@ def build(bazel, arguments):
     bazel_command_line.set_configuration(arguments.configuration)
     if arguments.configuration in ('debug_sim_arm64', 'release_sim_arm64'):
         bazel_command_line.set_disable_provisioning_profiles()
+    elif arguments.configuration == 'debug_arm64' and os.environ.get('FLAMEGRAM_UNSIGNED_DEVICE') == '1':
+        bazel_command_line.set_disable_provisioning_profiles()
+        bazel_command_line.common_args.append('--features=disable_legacy_signing')
     if arguments.embedWatchApp:
         if arguments.configuration in ('debug_arm64', 'release_arm64'):
             if arguments.watchApiId is None or arguments.watchApiHash is None:
