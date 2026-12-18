@@ -76,11 +76,7 @@ static NSArray<MTDatacenterAuthPublicKey *> *defaultPublicKeys(bool isProduction
              "-----END RSA PUBLIC KEY-----"]
         ];
     });
-    if (isProduction) {
-        return productionPublicKeys;
-    } else {
-        return testingPublicKeys;
-    }
+    return productionPublicKeys;
 }
 
 NSArray<NSString *> *MTDatacenterAuthDefaultPublicKeys(bool isProduction) {
