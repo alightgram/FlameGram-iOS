@@ -1,0 +1,40 @@
+name: FlameGram iOS Simulator
+
+on:
+  workflow_dispatch:
+
+jobs:
+  simulator:
+    runs-on: xcode-27
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Prepare test configuration
+        env:
+          APP_ID: ${{ secrets.TELEGRAM_API_ID }}
+          APP_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          path = 'build-system/template_minimal_development_configuration.json'
+          with open(path) as f: config = json.load(f)
+          config.update(bundle_id='org.flamegram.app', api_id=os.getenv('APP_ID') or '1', api_hash=os.getenv('APP_HASH') or 'flamegram-test', team_id='FLAMEGRAM0', app_specific_url_scheme='flamegram')
+          with open('build-system/flamegram-ci.json', 'w') as f: json.dump(config, f)
+          PY
+      - name: Build unsigned simulator app
+        run: |
+          python3 build-system/Make/Make.py --overrideXcodeVersion --cacheDir "$RUNNER_TEMP/bazel-cache" build \
+            --configurationPath build-system/flamegram-ci.json --xcodeManagedCodesigning \
+            --buildNumber 1 --configuration debug_sim_arm64 --continueOnError
+      - name: Package simulator app
+        run: |
+          app=$(find bazel-out -type d -name 'Telegram.app' -print -quit)
+          test -n "$app" || { echo 'Simulator app not found'; exit 1; }
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$RUNNER_TEMP/FlameGram-iOS-Simulator.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FlameGram-iOS-Simulator
+          path: ${{ runner.temp }}/FlameGram-iOS-Simulator.zip
+          if-no-files-found: error
