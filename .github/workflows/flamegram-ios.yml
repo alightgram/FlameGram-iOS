@@ -18,9 +18,10 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, os
-          path = 'build-system/template_minimal_development_configuration.json'
+          path = 'build-system/appstore-configuration.json'
           with open(path) as f: config = json.load(f)
-          config.update(bundle_id='org.flamegram.app', api_id=os.getenv('APP_ID') or '1', api_hash=os.getenv('APP_HASH') or 'flamegram-test', team_id='FLAMEGRAM0', app_specific_url_scheme='flamegram')
+          # The upstream fake profiles use this simulator-only bundle/team ID.
+          config.update(api_id=os.getenv('APP_ID') or '1', api_hash=os.getenv('APP_HASH') or 'flamegram-test', app_specific_url_scheme='flamegram', is_appstore_build='false')
           with open('build-system/flamegram-ci.json', 'w') as f: json.dump(config, f)
           PY
       - name: Build unsigned simulator app
