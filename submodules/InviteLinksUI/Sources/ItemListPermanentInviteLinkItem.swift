@@ -334,7 +334,7 @@ public class ItemListPermanentInviteLinkItemNode: ListViewItemNode, ItemListItem
             
             let constrainedWidth = alignCentrally ? params.width - leftInset - rightInset - 90.0 : params.width - leftInset - rightInset - 60.0
             
-            let (addressLayout, addressApply) = makeAddressLayout(TextNodeLayoutArguments(attributedString: NSAttributedString(string: item.invite.flatMap({ $0.link?.replacingOccurrences(of: "https://", with: "") }) ?? "", font: addressFont, textColor: titleColor), backgroundColor: nil, maximumNumberOfLines: 1, truncationType: .middle, constrainedSize: CGSize(width: constrainedWidth, height: CGFloat.greatestFiniteMagnitude), alignment: .natural, cutout: nil, insets: UIEdgeInsets()))
+            let (addressLayout, addressApply) = makeAddressLayout(TextNodeLayoutArguments(attributedString: NSAttributedString(string: item.invite.flatMap({ $0.link?.replacingOccurrences(of: "https://t.me/", with: "f.cc/").replacingOccurrences(of: "https://", with: "") }) ?? "", font: addressFont, textColor: titleColor), backgroundColor: nil, maximumNumberOfLines: 1, truncationType: .middle, constrainedSize: CGSize(width: constrainedWidth, height: CGFloat.greatestFiniteMagnitude), alignment: .natural, cutout: nil, insets: UIEdgeInsets()))
             
             let subtitle: String
             let subtitleColor: UIColor
@@ -439,7 +439,7 @@ public class ItemListPermanentInviteLinkItemNode: ListViewItemNode, ItemListItem
                     // VoiceOver: the item's own controls speak (the area around them has nothing to say): the link field
                     // (tap copies it), "More" for its menu, the buttons, and the joined line (opens the joined list).
                     strongSelf.activateArea.accessibilityElementsHidden = true
-                    strongSelf.fieldButtonNode.accessibilityLabel = item.invite.flatMap({ $0.link?.replacingOccurrences(of: "https://", with: "") })
+                    strongSelf.fieldButtonNode.accessibilityLabel = item.invite.flatMap({ $0.link?.replacingOccurrences(of: "https://t.me/", with: "f.cc/").replacingOccurrences(of: "https://", with: "") })
                     strongSelf.fieldButtonNode.accessibilityTraits = item.invite != nil && item.copyAction != nil ? .button : [.button, .notEnabled]
                     strongSelf.addressButtonNode.accessibilityLabel = item.presentationData.strings.Common_More
                     strongSelf.addressButtonNode.accessibilityTraits = item.invite != nil ? .button : [.button, .notEnabled]
