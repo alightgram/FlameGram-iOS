@@ -673,7 +673,7 @@ func infoItems(
                 PeerInfoScreenLabeledValueItem(
                     id: ItemUsername,
                     label: presentationData.strings.Channel_LinkItem,
-                    text: linkText,
+                    text: linkText.replacingOccurrences(of: "https://t.me/", with: "https://f.cc/"),
                     textColor: .accent,
                     icon: .qrCode,
                     action: { _, progress in
@@ -710,7 +710,7 @@ func infoItems(
                     PeerInfoScreenLabeledValueItem(
                         id: ItemUsername,
                         label: presentationData.strings.Channel_LinkItem,
-                        text: "https://t.me/\(mainUsername)",
+                        text: "https://f.cc/\(mainUsername)",
                         additionalText: additionalUsernames,
                         textColor: .accent,
                         icon: .qrCode,

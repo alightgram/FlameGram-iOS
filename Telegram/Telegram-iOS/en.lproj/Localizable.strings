@@ -1216,7 +1216,7 @@
 "DialogList.SearchSectionGlobal" = "Global Search";
 "DialogList.SearchSectionMessages" = "Messages";
 
-"Username.LinkHint" = "This link opens a chat with you in FlameGram:[\nhttps://t.me/%@]";
+"Username.LinkHint" = "This link opens a chat with you in FlameGram:[\nhttps://f.cc/%@]";
 "Username.LinkCopied" = "Copied link to clipboard";
 
 "SharedMedia.DeleteItemsConfirmation_1" = "Delete media file?";
@@ -1603,7 +1603,7 @@
 
 "Channel.Username.Title" = "Link";
 "Channel.Username.Help" = "You can choose a channel name on **FlameGram**. If you do, other people will be able to find your channel by this name.\n\nYou can use **a-z**, **0-9** and underscores. Minimum length is **5** characters.";
-"Channel.Username.LinkHint" = "This link opens your channel in FlameGram:[\nhttps://t.me/%@]";
+"Channel.Username.LinkHint" = "This link opens your channel in FlameGram:[\nhttps://f.cc/%@]";
 "Channel.Username.InvalidTooShort" = "Channel names must have at least 5 characters.";
 "Channel.Username.InvalidStartsWithNumber" = "Channel names can't start with a number.";
 "Channel.Username.InvalidCharacters" = "Sorry, this name is invalid.";
@@ -1655,7 +1655,7 @@
 
 "Channel.Edit.PrivatePublicLinkAlert" = "Please note that if you choose a public link for your channel, anyone will be able to find it in search and join.\n\nDo not create this link if you want your channel to stay private.";
 "Channel.Edit.PrivateConfirmation.Title" = "Make Channel Private?";
-"Channel.Edit.PrivateConfirmation.Text" = "Your channel's public link t.me/%@ will be removed, and this username will become available to anyone. Continue?";
+"Channel.Edit.PrivateConfirmation.Text" = "Your channel's public link f.cc/%@ will be removed, and this username will become available to anyone. Continue?";
 "Channel.Edit.PrivateConfirmation.Continue" = "Continue";
 
 "Channel.Info.Description" = "description";
@@ -4077,7 +4077,7 @@ Unused sets are archived when you add more.";
 "EmptyGroupInfo.Subtitle" = "Groups can have:";
 "EmptyGroupInfo.Line1" = "Up to %@ members";
 "EmptyGroupInfo.Line2" = "Persistent chat history";
-"EmptyGroupInfo.Line3" = "Public links such as t.me/title";
+"EmptyGroupInfo.Line3" = "Public links such as f.cc/title";
 "EmptyGroupInfo.Line4" = "Admins with different rights";
 
 "WallpaperPreview.Title" = "Background Preview";
@@ -7280,7 +7280,7 @@ Sorry for the inconvenience.";
 
 "Group.Edit.PrivatePublicLinkAlert" = "Please note that if you choose a public link for your group, anyone will be able to find it in search and join.\n\nDo not create this link if you want your group to stay private.";
 "Group.Edit.PrivateConfirmation.Title" = "Make Group Private?";
-"Group.Edit.PrivateConfirmation.Text" = "Your group's public link t.me/%@ will be removed, and this username will become available to anyone. Continue?";
+"Group.Edit.PrivateConfirmation.Text" = "Your group's public link f.cc/%@ will be removed, and this username will become available to anyone. Continue?";
 "Group.Edit.PrivateConfirmation.Continue" = "Continue";
 
 "Conversation.CopyProtectionInfoGroup" = "Admins restricted members to copy or forward content from this group.";
@@ -7521,7 +7521,7 @@ Sorry for the inconvenience.";
 "Attachment.DeselectedItems_1" = "%@ item deselected";
 "Attachment.DeselectedItems_any" = "%@ items deselected";
 
-"PrivacyPhoneNumberSettings.CustomPublicLink" = "Users who have your number saved in their contacts will also see it on FlameGram.\n\nThis public link opens a chat with you:\n[https://t.me/%@]()";
+"PrivacyPhoneNumberSettings.CustomPublicLink" = "Users who have your number saved in their contacts will also see it on FlameGram.\n\nThis public link opens a chat with you:\n[https://f.cc/%@]()";
 
 "DownloadList.DownloadingHeader" = "Downloading";
 "DownloadList.DownloadedHeader" = "Recently Downloaded";
@@ -7889,7 +7889,7 @@ Sorry for the inconvenience.";
 
 "Premium.Limits.GroupsAndChannelsInfo" = "Join up to 1000 channels and large groups";
 "Premium.Limits.PinnedChatsInfo" = "Pin up to 10 chats in your main chat list";
-"Premium.Limits.PublicLinksInfo" = "Reserve up to 20 [t.me/name]() links";
+"Premium.Limits.PublicLinksInfo" = "Reserve up to 20 [f.cc/name]() links";
 "Premium.Limits.SavedGifsInfo" = "Save up to 400 GIFs in your Favorite GIFs";
 "Premium.Limits.FavedStickersInfo" = "Save up to 10 stickers in your Favorite stickers";
 "Premium.Limits.BioInfo" = "Add more symbols and use links in your bio";
@@ -12007,7 +12007,7 @@ Sorry for the inconvenience.";
 "Business.Links.LinksSectionHeader" = "LINKS TO CHAT";
 
 "Business.Links.SimpleLinkInfoUsernamePhone" = "You can also use a simple link for a chat with you — [t.me/%1$@](username) or [t.me/\\u{2060}+\\u{2060}%2$@](phone).";
-"Business.Links.SimpleLinkInfoUsername" = "You can also use a simple link for a chat with you — [t.me/%@](username).";
+"Business.Links.SimpleLinkInfoUsername" = "You can also use a simple link for a chat with you — [f.cc/%@](username).";
 "Business.Links.SimpleLinkInfoPhone" = "You can also use a simple link for a chat with you — [t.me/\\u{2060}+\\u{2060}%@](phone).";
 
 "Business.Links.LinkNameTitle" = "Link Name";

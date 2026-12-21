@@ -653,7 +653,7 @@ private final class InviteLinkInviteContentComponent: Component {
             self.fieldBackgroundView.layer.cornerRadius = fieldHeight * 0.5
             transition.setFrame(view: self.fieldButton, frame: fieldFrame)
 
-            let linkString = component.invite.flatMap({ $0.link?.replacingOccurrences(of: "https://t.me/", with: "f.cc/").replacingOccurrences(of: "https://", with: "") }) ?? ""
+            let linkString = component.invite.flatMap({ $0.link?.flameGramInviteLabel }) ?? ""
             let alignCentrally = !(component.invite?.link?.contains("joinchat") ?? true)
             let linkFont = Font.regular(!alignCentrally && availableSize.width == 320.0 ? floor(component.baseFontSize * 15.0 / 17.0) : component.baseFontSize)
             let linkConstrainedWidth = alignCentrally ? fieldFrame.width - 90.0 : fieldFrame.width - 60.0

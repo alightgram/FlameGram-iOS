@@ -1,6 +1,12 @@
 name: FlameGram iOS
 
+permissions:
+  contents: read
+
 on:
+  push:
+    branches: [flamegram-visual-links]
+    paths: ['.github/workflows/flamegram-ios.yml']
   workflow_dispatch:
     inputs:
       target:
@@ -14,11 +20,12 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 360
     env:
-      TARGET: ${{ inputs.target }}
+      TARGET: ${{ inputs.target || 'device' }}
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+          persist-credentials: false
       - name: Prepare test configuration
         env:
           APP_ID: ${{ secrets.TELEGRAM_API_ID }}
@@ -64,6 +71,6 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: FlameGram-iOS-${{ inputs.target }}
+          name: FlameGram-iOS-${{ inputs.target || 'device' }}
           path: ${{ runner.temp }}/FlameGram-*
           if-no-files-found: error

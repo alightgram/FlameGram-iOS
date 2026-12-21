@@ -372,7 +372,7 @@ public class ItemListInviteLinkItemNode: ListViewItemNode, ItemListItemNode {
                 bottomIconColor = topIconColor
             }
             
-            let inviteLink = item.invite?.link?.replacingOccurrences(of: "https://t.me/", with: "f.cc/").replacingOccurrences(of: "https://", with: "") ?? ""
+            let inviteLink = item.invite?.link?.flameGramInviteLabel ?? ""
             var titleText = inviteLink
             var subtitleText: String = ""
             var pricingAttributedText: NSMutableAttributedString?
