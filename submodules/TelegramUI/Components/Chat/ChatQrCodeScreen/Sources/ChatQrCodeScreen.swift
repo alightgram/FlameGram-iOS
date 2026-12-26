@@ -2624,7 +2624,7 @@ private class MessageContentNode: ASDisplayNode, ContentNode {
         
         let link: String
         if let message = self.messages.first, let chatPeer = message.peers[message.id.peerId] as? TelegramChannel, message.id.namespace == Namespaces.Message.Cloud, let addressName = chatPeer.addressName, !addressName.isEmpty {
-            link = "t.me/\(addressName)/\(message.id.id)"
+            link = "f.cc/\(addressName)/\(message.id.id)"
         } else {
             link = ""
         }

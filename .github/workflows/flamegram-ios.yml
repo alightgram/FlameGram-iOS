@@ -1,6 +1,12 @@
 name: FlameGram iOS
 
+permissions:
+  contents: read
+
 on:
+  push:
+    branches: [flamegram-visual-links]
+    paths: ['.github/workflows/flamegram-ios.yml']
   workflow_dispatch:
     inputs:
       target:
@@ -14,11 +20,24 @@ jobs:
     runs-on: xcode-27
     timeout-minutes: 360
     env:
-      TARGET: ${{ inputs.target }}
+      TARGET: ${{ inputs.target || 'device' }}
     steps:
       - uses: actions/checkout@v4
         with:
           submodules: recursive
+          persist-credentials: false
+      - name: Patch rules_apple for unsigned device builds
+        if: ${{ inputs.target == 'device' || github.event_name == 'push' }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          path = Path('build-system/bazel-rules/rules_apple/apple/internal/partials/provisioning_profile.bzl')
+          source = path.read_text()
+          start = source.index('    if not profile_artifact:\n')
+          end = source.index('    # Create intermediate file with proper name for the binary.', start)
+          patched = source[:start] + '    if not profile_artifact:\n        return struct(bundle_files = [])\n\n' + source[end:]
+          path.write_text(patched)
+          PY
       - name: Prepare test configuration
         env:
           APP_ID: ${{ secrets.TELEGRAM_API_ID }}
@@ -34,10 +53,10 @@ jobs:
           PY
       - name: Build ARM64 app
         run: |
-          configuration=debug_sim_arm64
+          configuration=release_sim_arm64
           if [[ "$TARGET" == device ]]; then
             export FLAMEGRAM_UNSIGNED_DEVICE=1
-            configuration=debug_arm64
+            configuration=release_arm64
           fi
           python3 build-system/Make/Make.py --overrideXcodeVersion --cacheDir "$RUNNER_TEMP/bazel-cache" build \
             --configurationPath build-system/flamegram-ci.json --xcodeManagedCodesigning \
@@ -64,6 +83,6 @@ jobs:
           PY
       - uses: actions/upload-artifact@v4
         with:
-          name: FlameGram-iOS-${{ inputs.target }}
+          name: FlameGram-iOS-${{ inputs.target || 'device' }}
           path: ${{ runner.temp }}/FlameGram-*
           if-no-files-found: error

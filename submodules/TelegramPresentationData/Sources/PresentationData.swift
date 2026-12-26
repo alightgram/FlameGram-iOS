@@ -161,7 +161,7 @@ public func dictFromLocalization(_ value: Localization) -> [String: String] {
                 dict["\(key)_any"] = other
         }
     }
-    return dict
+    return dict.mapValues { flameGramLabel($0) }
 }
 
 private func currentDateTimeFormat() -> PresentationDateTimeFormat {
@@ -984,4 +984,14 @@ public func themeDisplayName(strings: PresentationStrings, reference: Presentati
         }
     }
     return name
+}
+
+private let flameGramProductName = try! NSRegularExpression(pattern: #"(?<![\w/@.])Telegram(?![\w/]|\.[A-Za-z])"#)
+
+private func flameGramLabel(_ value: String) -> String {
+    guard value.contains("Telegram") || value.contains("t.me/") else { return value }
+    let label = flameGramProductName.stringByReplacingMatches(in: value, range: NSRange(location: 0, length: value.utf16.count), withTemplate: "FlameGram")
+    return label.replacingOccurrences(of: "t.me/%", with: "f.cc/%")
+        .replacingOccurrences(of: "t.me/name", with: "f.cc/name")
+        .replacingOccurrences(of: "t.me/title", with: "f.cc/title")
 }

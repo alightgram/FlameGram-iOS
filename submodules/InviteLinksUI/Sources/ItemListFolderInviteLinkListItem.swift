@@ -302,7 +302,7 @@ public class ItemListFolderInviteLinkListItemNode: ItemListRevealOptionsItemNode
                 iconColor = item.presentationData.theme.list.mediaPlaceholderColor
             }
             
-            let inviteLink = item.invite?.link.replacingOccurrences(of: "https://", with: "") ?? ""
+            let inviteLink = item.invite?.link.flameGramInviteLabel ?? ""
             var titleText = inviteLink
             var subtitleText: String = ""
             

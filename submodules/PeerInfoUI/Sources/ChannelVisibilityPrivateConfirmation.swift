@@ -23,7 +23,7 @@ public func channelVisibilityPrivateConfirmationMarkdownText(_ text: String, use
             continue
         }
         var start = range.location
-        if start >= linkPrefix.length, result.substring(with: NSRange(location: start - linkPrefix.length, length: linkPrefix.length)) == linkPrefix as String {
+        if start >= linkPrefix.length, ["t.me/", "f.cc/"].contains(result.substring(with: NSRange(location: start - linkPrefix.length, length: linkPrefix.length))) {
             start -= linkPrefix.length
         }
         result.insert("**", at: range.location + range.length)

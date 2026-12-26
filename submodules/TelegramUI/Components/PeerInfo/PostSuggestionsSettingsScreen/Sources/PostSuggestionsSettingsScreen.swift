@@ -529,7 +529,7 @@ final class PostSuggestionsSettingsScreenComponent: Component {
                 LinkComponent(
                     theme: environment.theme,
                     strings: environment.strings,
-                    link: link,
+                    link: "f.cc/\(address)?direct",
                     copyAction: { [weak self] in
                         self?.copyLink(fullLink)
                     },

@@ -549,7 +549,7 @@ private final class ImportStickerPackTitleAlertContentNode: AlertContentNode {
                 
         self.inputFieldNode = ImportStickerPackTitleInputFieldNode(theme: ptheme, placeholder: placeholder, maxLength: maxLength, keyboardType: asciiOnly ? .asciiCapable : .default, returnKeyType: asciiOnly ? .done : .next, hasClearButton: hasClearButton)
         if asciiOnly {
-            self.inputFieldNode.prefix = "t.me/addstickers/"
+            self.inputFieldNode.prefix = "f.cc/addstickers/"
         }
         self.inputFieldNode.text = value ?? ""
         
@@ -906,7 +906,7 @@ public func stickerPackEditTitleAlertScreen(context: AccountContext, forceDark: 
     return alertController
 }
 
-/// The sticker set link prompt of the sticker import as an `AlertScreen`: the fixed "t.me/addstickers/" part leads the
+/// The sticker set link prompt of the sticker import as an `AlertScreen`: the fixed "f.cc/addstickers/" part leads the
 /// field, and the text under the title reports the link's availability as it is typed. Create is enabled only for an
 /// available link.
 public func importStickerPackShortNameAlertScreen(context: AccountContext, title: String, text: String, placeholder: String, value: String?, maxLength: Int, apply: @escaping (String?) -> Void) -> AlertScreen {
@@ -984,7 +984,7 @@ public func importStickerPackShortNameAlertScreen(context: AccountContext, title
                     initialValue: value,
                     placeholder: placeholder,
                     leadingIcon: AnyComponentWithIdentity(id: "prefix", component: AnyComponent(
-                        Text(text: "t.me/addstickers/", font: Font.regular(17.0), color: theme.actionSheet.primaryTextColor)
+                        Text(text: "f.cc/addstickers/", font: Font.regular(17.0), color: theme.actionSheet.primaryTextColor)
                     )),
                     leadingIconSpacing: 0.0,
                     characterLimit: maxLength,
